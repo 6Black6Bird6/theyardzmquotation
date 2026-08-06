@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍊 THE YARD EXPERIENCE - Book Your Event</title>
+  
+  <style>
+    /* ================================
+    * STYLES
+    * ================================ */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1a0e0b;
+      color: #f5e6d3;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    
+    .container {
+      background: #2d1813;
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      border: 1px solid #6b3a2e;
+    }
+    
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #f5b342;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: #c49a7a;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #e8d5c4;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #4a2a1f;
+      border-radius: 12px;
+      background: #1f110d;
+      color: #f5e6d3;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: #f5b342;
+    }
+    
+    .guest-counter {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .guest-counter button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #f5b342;
+      background: transparent;
+      color: #f5b342;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .guest-counter button:hover {
+      background: #f5b342;
+      color: #1a0e0b;
+    }
+    
+    .guest-counter span {
+      font-size: 1.8rem;
+      font-weight: bold;
+      min-width: 50px;
+      text-align: center;
+    }
+    
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #f5b342;
+      color: #1a0e0b;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    .btn-primary:hover {
+      background: #ffc770;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 179, 66, 0.3);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .btn-secondary {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #f5b342;
+      border-radius: 12px;
+      background: transparent;
+      color: #f5b342;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    .btn-secondary:hover {
+      background: #f5b342;
+      color: #1a0e0b;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    #quotationResult {
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 2px solid #4a2a1f;
+    }
+    
+    .quote-box {
+      background: #1f110d;
+      border-radius: 16px;
+      padding: 25px;
+      border: 1px solid #4a2a1f;
+    }
+    
+    .quote-box h2 {
+      color: #f5b342;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .quote-box p {
+      margin: 8px 0;
+      color: #e8d5c4;
+    }
+    
+    .quote-box hr {
+      border: none;
+      border-top: 2px solid #4a2a1f;
+      margin: 15px 0;
+    }
+    
+    .quote-box .total {
+      font-size: 1.8rem;
+      color: #f5b342;
+      text-align: center;
+      margin: 15px 0;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .button-group .btn-primary,
+    .button-group .btn-secondary {
+      flex: 1;
+    }
+    
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .button-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🍊 THE YARD EXPERIENCE</h1>
+    <p class="subtitle">Mobile Cocktail Bar • Premium Events</p>
+
+    <!-- ================================
+    BOOKING FORM
+    ================================ -->
+    
+    <form id="bookingForm" onsubmit="return false;">
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" placeholder="Your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">WhatsApp Number *</label>
+        <input type="tel" id="phone" placeholder="0976123456" required />
+      </div>
+
+      <div class="form-group">
+        <label for="event">Event Type *</label>
+        <select id="event" required>
+          <option value="">Select event type</option>
+          <option value="Birthday Party">🎂 Birthday Party</option>
+          <option value="Wedding">💒 Wedding</option>
+          <option value="Corporate Event">🏢 Corporate Event</option>
+          <option value="Private Party">🎉 Private Party</option>
+          <option value="Chilanga Mulilo">🔥 Chilanga Mulilo</option>
+          <option value="Other">✨ Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Event Date *</label>
+        <input type="date" id="date" required />
+      </div>
+
+      <div class="form-group">
+        <label for="venue">Venue *</label>
+        <input type="text" id="venue" placeholder="Where is your event?" required />
+      </div>
+
+      <div class="form-group">
+        <label>Number of Guests * (Minimum 10)</label>
+        <div class="guest-counter">
+          <button type="button" onclick="window.changeGuests(-5)">−</button>
+          <span id="guestDisplay">10</span>
+          <button type="button" onclick="window.changeGuests(5)">+</button>
+          <input type="hidden" id="guests" value="10" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="referral">Referral Code (Optional)</label>
+        <input type="text" id="referral" placeholder="YARDVIP10" />
+      </div>
+
+      <button type="button" class="btn-primary" onclick="window.generateQuote()">
+        📊 GENERATE QUOTE
+      </button>
+    </form>
+
+    <!-- ================================
+    QUOTATION RESULT
+    ================================ -->
+    
+    <div id="quotationResult" class="hidden">
+      <div id="quoteContent"></div>
+      
+      <div class="button-group">
+        <button type="button" class="btn-primary" onclick="window.saveQuotation()">
+          📅 BOOK NOW
+        </button>
+        <button type="button" class="btn-secondary" onclick="window.sendWhatsApp()">
+          💬 WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================
+  JAVASCRIPT - Load app.js
+  ================================ -->
+  
+  <script src="app.js"></script>
+</body>
+</html>
